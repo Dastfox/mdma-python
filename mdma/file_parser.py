@@ -17,11 +17,11 @@ _INPUT_DECL_RE = re.compile(
     r"\s*(?:=\s*(.+))?$"
 )
 # Simple, single-line header: no modifiers, e.g. "<title>".
-_SIMPLE_HEADER_RE = re.compile(r"^<([A-Za-z0-9][A-Za-z0-9-]*)>$")
+_SIMPLE_HEADER_RE = re.compile(r"^<([A-Za-z0-9_][A-Za-z0-9_-]*)>$")
 # Opening line of a multi-line header with modifiers: "<" alone, or "<name" with
 # no closing '>' yet. The name may be inline here, or given on the next line.
-_OPEN_HEADER_RE = re.compile(r"^<\s*([A-Za-z0-9][A-Za-z0-9-]*)?\s*$")
-_BARE_NAME_LINE_RE = re.compile(r"^([A-Za-z0-9][A-Za-z0-9-]*)$")
+_OPEN_HEADER_RE = re.compile(r"^<\s*([A-Za-z0-9_][A-Za-z0-9_-]*)?\s*$")
+_BARE_NAME_LINE_RE = re.compile(r"^([A-Za-z0-9_][A-Za-z0-9_-]*)$")
 _CLOSE_HEADER_RE = re.compile(r"^>\s*$")
 _MULTIPLE_MOD_RE = re.compile(
     r"^multiple\s*:\s*([A-Za-z_][A-Za-z0-9_]*)\s+in\s+([A-Za-z_][A-Za-z0-9_]*)$"
